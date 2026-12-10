@@ -1495,6 +1495,14 @@
   
           <xsl:choose>
 <!-- Mapping added to the core profile for compliance with DCAT-AP 2 -->
+<!-- HVD: a "Web Address (URL)" link on a service record is the service documentation (foaf:page), not an endpoint -->
+            <xsl:when test="$ResourceType = 'service' and ($protocol-url = 'http://www.w3.org/TR/xlink/' or $protocol-url = 'https://www.w3.org/TR/xlink/')">
+              <foaf:page>
+                <foaf:Document rdf:about="{$url}">
+                  <xsl:copy-of select="$TitleAndDescription"/>
+                </foaf:Document>
+              </foaf:page>
+            </xsl:when>
             <xsl:when test="$ResourceType = 'service'">
               <xsl:call-template name="service-endpoint">
                 <xsl:with-param name="function" select="$function"/>
